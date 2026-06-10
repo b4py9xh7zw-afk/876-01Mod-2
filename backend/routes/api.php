@@ -23,6 +23,9 @@ Route::middleware(['api', 'auth:sanctum', 'throttle:60,1'])->group(function () {
         Route::post('/', [QuestionController::class, 'store']);
         Route::get('/categories', [QuestionController::class, 'categories']);
         Route::post('/categories', [QuestionController::class, 'storeCategory']);
+        Route::get('/{question}/versions', [QuestionController::class, 'versions']);
+        Route::get('/{question}/impact', [QuestionController::class, 'checkImpact']);
+        Route::post('/{question}/restore', [QuestionController::class, 'restore']);
         Route::get('/{question}', [QuestionController::class, 'show']);
         Route::put('/{question}', [QuestionController::class, 'update']);
         Route::delete('/{question}', [QuestionController::class, 'destroy']);
@@ -31,6 +34,10 @@ Route::middleware(['api', 'auth:sanctum', 'throttle:60,1'])->group(function () {
     Route::prefix('exam-papers')->group(function () {
         Route::get('/', [ExamPaperController::class, 'index']);
         Route::post('/', [ExamPaperController::class, 'store']);
+        Route::post('/{examPaper}/publish', [ExamPaperController::class, 'publish']);
+        Route::post('/{examPaper}/lock-versions', [ExamPaperController::class, 'lockVersions']);
+        Route::post('/{examPaper}/questions/{question}/update-version', [ExamPaperController::class, 'updateQuestionVersion']);
+        Route::get('/{examPaper}/records', [ExamController::class, 'allRecords']);
         Route::get('/{examPaper}', [ExamPaperController::class, 'show']);
         Route::put('/{examPaper}', [ExamPaperController::class, 'update']);
         Route::delete('/{examPaper}', [ExamPaperController::class, 'destroy']);
@@ -41,6 +48,7 @@ Route::middleware(['api', 'auth:sanctum', 'throttle:60,1'])->group(function () {
     Route::prefix('exams')->group(function () {
         Route::get('/', [ExamController::class, 'index']);
         Route::post('/{examPaper}/start', [ExamController::class, 'start']);
+        Route::post('/{examPaper}/retake', [ExamController::class, 'startRetake']);
         Route::get('/{examPaper}/questions', [ExamController::class, 'getQuestions']);
         Route::post('/{examPaper}/submit', [ExamController::class, 'submit']);
         Route::get('/records', [ExamController::class, 'myRecords']);
